@@ -60,7 +60,7 @@
 
   &__link {
     font-size: 15px;
-    color: $text-muted;
+    color: $text-dim;
     padding: 0.5rem 0.75rem;
     border-radius: 0.5rem;
     transition: all 0.2s ease;
@@ -68,12 +68,12 @@
     white-space: nowrap;
 
     &:hover {
-      color: $text-main;
+      color: $text-muted;
     }
 
     &--active {
       background-color: $bg-dark;
-      color: $text-dim;
+      color: $text-main;
       font-weight: 500;
     }
   }
