@@ -1,0 +1,11 @@
+.site-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  &__main {
+    flex: 1;
+    width: 100%;
+    padding-top: 5rem; // 80px space for fixed header
+  }
+}

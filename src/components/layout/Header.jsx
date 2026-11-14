@@ -1,0 +1,96 @@
+import React, { useState } from "react";
+import { NavLink } from "react-router";
+import { FaUser } from "react-icons/fa6";
+import Button from "../common/Button";
+import BurgerButton from "../common/BurgerButton";
+import "./Header.scss";
+
+const Header = () => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navLinks = [
+    { title: "خانه", path: "/" },
+    { title: "خدمات", path: "/services" },
+    { title: "نمونه‌کارها", path: "/portfolio" },
+    { title: "درباره ما", path: "/about" },
+    { title: "تماس با ما", path: "/contact" },
+  ];
+
+  return (
+    <header className="site-header">
+      <div className="site-header__container">
+        <div className="site-header__right">
+          <NavLink to="/" className="site-header__logo">
+            آژانس وب
+          </NavLink>
+
+          <nav className="site-header__nav">
+            {navLinks.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                className={({ isActive }) =>
+                  `site-header__link ${isActive ? "site-header__link--active" : ""}`
+                }
+              >
+                {item.title}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+
+        <div className="site-header__left">
+          <Button variant="primary" size="md" className="site-header__cta-btn">
+            شروع همکاری
+          </Button>
+
+          <Button
+            variant="icon"
+            aria-label="پروفایل کاربری"
+            className="site-header__user-btn"
+          >
+            <FaUser className="site-header__user-btn__icon" />
+          </Button>
+
+          <BurgerButton
+            id="site-burger-menu"
+            className="site-header__mobile-burger"
+            checked={mobileMenuOpen}
+            onChange={(e) => setMobileMenuOpen(e.target.checked)}
+          />
+        </div>
+      </div>
+
+      {mobileMenuOpen && (
+        <div className="site-header__mobile-drawer">
+          <nav className="site-header__mobile-nav">
+            {navLinks.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                onClick={() => setMobileMenuOpen(false)}
+                className={({ isActive }) =>
+                  `site-header__mobile-link ${isActive ? "site-header__mobile-link--active" : ""}`
+                }
+              >
+                {item.title}
+              </NavLink>
+            ))}
+            <div className="site-header__mobile-cta">
+              <Button
+                variant="primary"
+                size="md"
+                onClick={() => setMobileMenuOpen(false)}
+                style={{ width: "100%" }}
+              >
+                شروع همکاری
+              </Button>
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+};
+
+export default Header;

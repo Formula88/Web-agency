@@ -1,0 +1,161 @@
+@use "../../style/style.scss" as *;
+
+.site-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  background-color: rgba($bg-main, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba($border-subtle, 0.25);
+
+  &__container {
+    height: 5rem;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  &__logo {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: $text-main;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  &__link {
+    font-size: 15px;
+    color: $text-muted;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      color: $text-main;
+    }
+
+    &--active {
+      background-color: $bg-dark;
+      color: $text-dim;
+      font-weight: 500;
+    }
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__cta-btn {
+    @media (max-width: 640px) {
+      display: none;
+    }
+  }
+
+  &__user-btn {
+    width: 2rem;
+    height: 2rem;
+    min-width: 2rem;
+    border-radius: 9999px;
+    background-color: $primary;
+    color: $primary-text;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+
+    &__icon {
+      position: relative;
+      top: 3px;
+    }
+  }
+
+  &__mobile-burger {
+    display: none;
+    margin-right: 0.5rem;
+
+    @media (max-width: 768px) {
+      display: inline-flex;
+    }
+  }
+
+  &__mobile-drawer {
+    display: none;
+
+    @media (max-width: 768px) {
+      display: block;
+      background-color: rgba($bg-main, 0.98);
+      border-bottom: 1px solid rgba($border-subtle, 0.25);
+      padding: 1.25rem 2rem;
+      backdrop-filter: blur(24px);
+    }
+  }
+
+  &__mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  &__mobile-link {
+    padding: 0.75rem 1rem;
+    font-size: 15px;
+    color: $text-muted;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+
+    &:hover {
+      color: $text-main;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    &--active {
+      background-color: $bg-dark;
+      color: $text-dim;
+      font-weight: 500;
+    }
+  }
+
+  &__mobile-cta {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba($border-subtle, 0.25);
+    display: none;
+
+    @media (max-width: 640px) {
+      display: block;
+    }
+  }
+}
