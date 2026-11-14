@@ -1,0 +1,115 @@
+@use "../../style/style.scss" as *;
+
+.stat-card {
+  position: relative;
+  border-radius: 1.25rem;
+  background-color: rgba($bg-surface, 0.45);
+  border: 1px solid rgba($border-subtle, 0.25);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translateY(20px);
+
+  &--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: rgba($primary, 0.35);
+    background-color: rgba($bg-surface-hover, 0.7);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+
+    .stat-card__glow {
+      opacity: 0.25;
+      transform: scale(1.1);
+    }
+
+    .stat-card__icon {
+      transform: scale(1.1) rotate(-5deg);
+      background-color: rgba($primary, 0.18);
+    }
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    background-color: rgba($primary, 0.1);
+    color: $primary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    transition: all 0.35s ease;
+  }
+
+  &__value-wrap {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.25rem;
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: $text-main;
+    margin-bottom: 0.75rem;
+    direction: ltr; // برای قرارگیری صحیح + یا ٪ کنار اعداد فارسی
+
+    @media (min-width: 640px) {
+      font-size: 3rem;
+    }
+  }
+
+  &__number {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__prefix,
+  &__suffix {
+    color: $primary;
+    font-weight: 700;
+    font-size: 0.85em;
+  }
+
+  &__label {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: $text-main;
+    margin-bottom: 0.35rem;
+  }
+
+  &__desc {
+    font-size: 13px;
+    color: $text-muted;
+    line-height: 1.5;
+  }
+
+  &__glow {
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    width: 140%;
+    height: 140%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba($primary, 0.15) 0%, transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s ease;
+  }
+}
