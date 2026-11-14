@@ -3,18 +3,12 @@ import { NavLink } from "react-router";
 import { FaUser } from "react-icons/fa6";
 import Button from "../common/Button";
 import BurgerButton from "../common/BurgerButton";
+import { useNavigation } from "../../context/NavigationContext";
 import "./Header.scss";
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const navLinks = [
-    { title: "خانه", path: "/" },
-    { title: "خدمات", path: "/services" },
-    { title: "نمونه‌کارها", path: "/portfolio" },
-    { title: "درباره ما", path: "/about" },
-    { title: "تماس با ما", path: "/contact" },
-  ];
+  const { navLinks } = useNavigation();
 
   return (
     <header className="site-header">
@@ -27,7 +21,7 @@ const Header = () => {
           <nav className="site-header__nav">
             {navLinks.map((item) => (
               <NavLink
-                key={item.path}
+                key={item.id}
                 to={item.path}
                 className={({ isActive }) =>
                   `site-header__link ${isActive ? "site-header__link--active" : ""}`
@@ -66,7 +60,7 @@ const Header = () => {
           <nav className="site-header__mobile-nav">
             {navLinks.map((item) => (
               <NavLink
-                key={item.path}
+                key={item.id}
                 to={item.path}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
