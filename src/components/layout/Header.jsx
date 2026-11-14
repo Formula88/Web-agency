@@ -55,8 +55,12 @@ const Header = () => {
         </div>
       </div>
 
-      {mobileMenuOpen && (
-        <div className="site-header__mobile-drawer">
+      <div
+        className={`site-header__mobile-drawer ${
+          mobileMenuOpen ? "site-header__mobile-drawer--open" : ""
+        }`}
+      >
+        <div className="site-header__mobile-drawer-inner">
           <nav className="site-header__mobile-nav">
             {navLinks.map((item) => (
               <NavLink
@@ -64,7 +68,9 @@ const Header = () => {
                 to={item.path}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `site-header__mobile-link ${isActive ? "site-header__mobile-link--active" : ""}`
+                  `site-header__mobile-link ${
+                    isActive ? "site-header__mobile-link--active" : ""
+                  }`
                 }
               >
                 {item.title}
@@ -82,7 +88,7 @@ const Header = () => {
             </div>
           </nav>
         </div>
-      )}
+      </div>
     </header>
   );
 };

@@ -115,11 +115,37 @@
     display: none;
 
     @media (max-width: 768px) {
-      display: block;
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1);
       background-color: rgba($bg-main, 0.98);
-      border-bottom: 1px solid rgba($border-subtle, 0.25);
-      padding: 1.25rem 2rem;
+      border-bottom: 1px solid transparent;
       backdrop-filter: blur(24px);
+
+      &--open {
+        grid-template-rows: 1fr;
+        border-bottom-color: rgba($border-subtle, 0.25);
+
+        .site-header__mobile-drawer-inner {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    }
+  }
+
+  &__mobile-drawer-inner {
+    overflow: hidden;
+    padding: 0 2rem;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease,
+      padding 0.35s ease;
+
+    .site-header__mobile-drawer--open & {
+      padding: 1.25rem 2rem;
     }
   }
 
