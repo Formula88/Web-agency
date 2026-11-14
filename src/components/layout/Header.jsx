@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { NavLink } from "react-router";
 import { FaUser } from "react-icons/fa6";
 import Button from "../common/Button";
@@ -8,10 +8,35 @@ import "./Header.scss";
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const lastScrollY = useRef(0);
   const { navLinks } = useNavigation();
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      if (mobileMenuOpen) return;
+
+      if (currentScrollY <= 80) {
+        setIsVisible(true);
+      } else if (currentScrollY > lastScrollY.current + 10) {
+        setIsVisible(false);
+      } else if (currentScrollY < lastScrollY.current - 10) {
+        setIsVisible(true);
+      }
+
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [mobileMenuOpen]);
+
   return (
-    <header className="site-header">
+    <header
+      className={`site-header ${!isVisible ? "site-header--hidden" : ""}`}
+    >
       <div className="site-header__container">
         <div className="site-header__right">
           <NavLink to="/" className="site-header__logo">
