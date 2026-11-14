@@ -3,31 +3,40 @@
 // ==========================================
 
 // Backgrounds & Surfaces
-$bg-main:          #12131a; // پس‌زمینه اصلی صفحه
-$bg-surface:       #1e1f26; // کارت‌ها و باکس‌ها
+$bg-main: #12131a; // پس‌زمینه اصلی صفحه
+$bg-surface: #1e1f26; // کارت‌ها و باکس‌ها
 $bg-surface-hover: #282a31; // هاور کارت‌ها و دکمه‌ها
-$bg-dark:          #0a0a0a; // پس‌زمینه مشکی غلیظ (آیتم اکتیو)
+$bg-dark: #0a0a0a; // پس‌زمینه مشکی غلیظ (آیتم اکتیو)
 
 // Text
-$text-main:        #e2e1eb; // متن اصلی
-$text-muted:       #c4c7c7; // متن کم‌رنگ / خاکستری
-$text-dim:         #7b7979; // متن خیلی تیره یا غیرفعال
+$text-main: #e2e1eb; // متن اصلی
+$text-muted: #c4c7c7; // متن کم‌رنگ / خاکستری
+$text-dim: #7b7979; // متن خیلی تیره یا غیرفعال
 
 // Brand & Primary
-$primary:          #c9c6c5; // رنگ اصلی / طلایی-نقره‌ای پلاتینیوم
-$primary-text:     #313030; // رنگ متن داخل دکمه اصلی
+$primary: #c9c6c5; // رنگ اصلی / طلایی-نقره‌ای پلاتینیوم
+$primary-text: #313030; // رنگ متن داخل دکمه اصلی
 
 // Borders & Outlines
-$border-color:     #282a31; // خطوط و حاشیه‌های کلی
-$border-subtle:    #444748; // خطوط ظریف‌تر و دیوایدرها
+$border-color: #282a31; // خطوط و حاشیه‌های کلی
+$border-subtle: #444748; // خطوط ظریف‌تر و دیوایدرها
 
+$light-color: #22c55e;
 // Typography
-$font-main: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-main:
+  "Vazirmatn",
+  -apple-system,
+  BlinkMacSystemFont,
+  "Segoe UI",
+  Roboto,
+  sans-serif;
 
 // ==========================================
 // Base Reset
 // ==========================================
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;

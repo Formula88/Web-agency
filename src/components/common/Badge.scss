@@ -1,0 +1,36 @@
+@use '../../style/style.scss' as *;
+
+.app-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  background-color: $bg-surface;
+  border: 1px solid rgba($border-subtle, 0.4);
+  color: $text-muted;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: all 0.3s ease;
+  user-select: none;
+
+  &:hover {
+    border-color: rgba($primary, 0.3);
+    color: $text-main;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $primary;
+    font-size: 14px;
+  }
+
+  &--primary {
+    background-color: rgba($primary, 0.1);
+    border-color: rgba($primary, 0.25);
+    color: $primary;
+  }
+}
