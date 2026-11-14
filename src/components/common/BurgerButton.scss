@@ -1,0 +1,67 @@
+@use '../../style/style.scss' as *;
+
+.burger-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  .burger {
+    position: relative;
+    width: 28px;
+    height: 22px;
+    background: transparent;
+    cursor: pointer;
+    display: block;
+
+    input {
+      display: none;
+    }
+
+    span {
+      display: block;
+      position: absolute;
+      height: 2.5px;
+      width: 100%;
+      background: $text-main;
+      border-radius: 9px;
+      opacity: 1;
+      left: 0;
+      transform: rotate(0deg);
+      transition: 0.25s ease-in-out;
+
+      &:nth-of-type(1) {
+        top: 0px;
+        transform-origin: left center;
+      }
+
+      &:nth-of-type(2) {
+        top: 50%;
+        transform: translateY(-50%);
+        transform-origin: left center;
+      }
+
+      &:nth-of-type(3) {
+        top: 100%;
+        transform-origin: left center;
+        transform: translateY(-100%);
+      }
+    }
+
+    input:checked ~ span:nth-of-type(1) {
+      transform: rotate(45deg);
+      top: 0px;
+      left: 4px;
+    }
+
+    input:checked ~ span:nth-of-type(2) {
+      width: 0%;
+      opacity: 0;
+    }
+
+    input:checked ~ span:nth-of-type(3) {
+      transform: rotate(-45deg);
+      top: 20px;
+      left: 4px;
+    }
+  }
+}
