@@ -1,27 +1,85 @@
 // ==========================================
-// Colors & Theme Variables
+// Colors & Theme Variables (CSS Custom Properties)
 // ==========================================
 
-// Backgrounds & Surfaces
-$bg-main: #12131a; // پس‌زمینه اصلی صفحه
-$bg-surface: #1e1f26; // کارت‌ها و باکس‌ها
-$bg-surface-hover: #282a31; // هاور کارت‌ها و دکمه‌ها
-$bg-dark: #0a0a0a; // پس‌زمینه مشکی غلیظ (آیتم اکتیو)
+:root {
+  // Theme: Dark (Default - Studio Noir)
+  --bg-main: #12131a;
+  --bg-main-rgb: 18, 19, 26;
+  --bg-surface: #1e1f26;
+  --bg-surface-rgb: 30, 31, 38;
+  --bg-surface-hover: #282a31;
+  --bg-surface-hover-rgb: 40, 42, 49;
+  --bg-dark: #0a0a0a;
+  --bg-dark-rgb: 10, 10, 10;
 
-// Text
-$text-main: #e2e1eb; // متن اصلی
-$text-muted: #c4c7c7; // متن کم‌رنگ / خاکستری
-$text-dim: #7b7979; // متن خیلی تیره یا غیرفعال
+  --text-main: #e2e1eb;
+  --text-muted: #c4c7c7;
+  --text-dim: #7b7979;
 
-// Brand & Primary
-$primary: #c9c6c5; // رنگ اصلی / طلایی-نقره‌ای پلاتینیوم
-$primary-text: #313030; // رنگ متن داخل دکمه اصلی
+  --primary: #c9c6c5;
+  --primary-rgb: 201, 198, 197;
+  --primary-text: #313030;
 
-// Borders & Outlines
-$border-color: #282a31; // خطوط و حاشیه‌های کلی
-$border-subtle: #444748; // خطوط ظریف‌تر و دیوایدرها
+  --border-color: #282a31;
+  --border-subtle: #444748;
+  --border-subtle-rgb: 68, 71, 72;
+
+  --hover-subtle: rgba(255, 255, 255, 0.05);
+  --hero-glow-1: radial-gradient(circle, rgba(201, 198, 197, 0.18) 0%, transparent 70%);
+  --hero-glow-2: radial-gradient(circle, rgba(95, 94, 94, 0.18) 0%, transparent 70%);
+  --grid-line: rgba(255, 255, 255, 0.02);
+  --card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] {
+  // Theme: Light
+  --bg-main: #f6f7f9;
+  --bg-main-rgb: 246, 247, 249;
+  --bg-surface: #ffffff;
+  --bg-surface-rgb: 255, 255, 255;
+  --bg-surface-hover: #f0f1f4;
+  --bg-surface-hover-rgb: 240, 241, 244;
+  --bg-dark: #e6e8ed;
+  --bg-dark-rgb: 230, 232, 237;
+
+  --text-main: #12131a;
+  --text-muted: #555866;
+  --text-dim: #8b8f9e;
+
+  --primary: #1f2026;
+  --primary-rgb: 31, 32, 38;
+  --primary-text: #ffffff;
+
+  --border-color: #e2e4e9;
+  --border-subtle: #cbd0d8;
+  --border-subtle-rgb: 203, 208, 216;
+
+  --hover-subtle: rgba(0, 0, 0, 0.05);
+  --hero-glow-1: radial-gradient(circle, rgba(160, 168, 185, 0.22) 0%, transparent 70%);
+  --hero-glow-2: radial-gradient(circle, rgba(195, 200, 215, 0.18) 0%, transparent 70%);
+  --grid-line: rgba(0, 0, 0, 0.04);
+  --card-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.08);
+}
+
+// SCSS Variables mapped to CSS Custom Properties
+$bg-main: var(--bg-main);
+$bg-surface: var(--bg-surface);
+$bg-surface-hover: var(--bg-surface-hover);
+$bg-dark: var(--bg-dark);
+
+$text-main: var(--text-main);
+$text-muted: var(--text-muted);
+$text-dim: var(--text-dim);
+
+$primary: var(--primary);
+$primary-text: var(--primary-text);
+
+$border-color: var(--border-color);
+$border-subtle: var(--border-subtle);
 
 $light-color: #22c55e;
+
 // Typography
 $font-main:
   "Vazirmatn",
@@ -49,6 +107,7 @@ body {
   direction: rtl;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 a {

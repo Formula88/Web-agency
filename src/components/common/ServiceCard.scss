@@ -2,13 +2,13 @@
 
 .service-card {
   position: relative;
-  background-color: rgba($bg-surface, 0.6);
-  border: 1px solid rgba($border-subtle, 0.25);
+  background-color: rgba(var(--bg-surface-rgb), 0.6);
+  border: 1px solid rgba(var(--border-subtle-rgb), 0.25);
   border-radius: 1.25rem;
   padding: 2rem;
   display: flex;
   flex-direction: column;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease;
   overflow: hidden;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -20,16 +20,16 @@
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba($primary, 0.4), transparent);
+    background: linear-gradient(90deg, transparent, rgba(var(--primary-rgb), 0.4), transparent);
     opacity: 0;
     transition: opacity 0.35s ease;
   }
 
   &:hover {
     transform: translateY(-4px);
-    border-color: rgba($primary, 0.4);
-    background-color: rgba($bg-surface-hover, 0.7);
-    box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.45);
+    border-color: rgba(var(--primary-rgb), 0.4);
+    background-color: rgba(var(--bg-surface-hover-rgb), 0.8);
+    box-shadow: var(--card-shadow);
 
     &::before {
       opacity: 1;
@@ -38,8 +38,8 @@
     .service-card__icon-wrap {
       transform: scale(1.08);
       color: $primary;
-      background-color: rgba($primary, 0.15);
-      border-color: rgba($primary, 0.3);
+      background-color: rgba(var(--primary-rgb), 0.15);
+      border-color: rgba(var(--primary-rgb), 0.3);
     }
   }
 
@@ -47,8 +47,8 @@
     width: 3.5rem;
     height: 3.5rem;
     border-radius: 1rem;
-    background-color: rgba($primary, 0.08);
-    border: 1px solid rgba($primary, 0.15);
+    background-color: rgba(var(--primary-rgb), 0.08);
+    border: 1px solid rgba(var(--primary-rgb), 0.15);
     color: $primary;
     display: flex;
     align-items: center;

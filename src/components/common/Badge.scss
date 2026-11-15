@@ -7,7 +7,7 @@
   padding: 0.4rem 1rem;
   border-radius: 9999px;
   background-color: $bg-surface;
-  border: 1px solid rgba($border-subtle, 0.4);
+  border: 1px solid rgba(var(--border-subtle-rgb), 0.4);
   color: $text-muted;
   font-size: 13px;
   font-weight: 500;
@@ -16,7 +16,7 @@
   user-select: none;
 
   &:hover {
-    border-color: rgba($primary, 0.3);
+    border-color: rgba(var(--primary-rgb), 0.3);
     color: $text-main;
   }
 
@@ -29,8 +29,8 @@
   }
 
   &--primary {
-    background-color: rgba($primary, 0.1);
-    border-color: rgba($primary, 0.25);
+    background-color: rgba(var(--primary-rgb), 0.1);
+    border-color: rgba(var(--primary-rgb), 0.25);
     color: $primary;
   }
 }

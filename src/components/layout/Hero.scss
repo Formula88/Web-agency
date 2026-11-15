@@ -29,7 +29,7 @@
       left: 15%;
       width: 26rem;
       height: 26rem;
-      background: radial-gradient(circle, $primary 0%, rgba($primary, 0) 70%);
+      background: var(--hero-glow-1);
     }
 
     &--secondary {
@@ -37,7 +37,7 @@
       right: 15%;
       width: 24rem;
       height: 24rem;
-      background: radial-gradient(circle, #5f5e5e 0%, rgba(95, 94, 94, 0) 70%);
+      background: var(--hero-glow-2);
       animation-delay: -6s;
     }
   }
@@ -46,8 +46,8 @@
     position: absolute;
     inset: 0;
     background-image: 
-      linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size: 60px 60px;
     mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
     -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
@@ -140,7 +140,7 @@
     font-size: 15px;
     font-weight: 600;
     border-radius: 0.75rem;
-    box-shadow: 0 10px 25px -5px rgba($primary, 0.25);
+    box-shadow: 0 10px 25px -5px rgba(var(--primary-rgb), 0.25);
   }
 
   &__btn-secondary {
@@ -163,8 +163,8 @@
     aspect-ratio: 1 / 1;
     max-width: 480px;
     margin: 0 auto;
-    background-color: rgba($bg-surface, 0.7);
-    border: 1px solid rgba($border-subtle, 0.4);
+    background-color: rgba(var(--bg-surface-rgb), 0.7);
+    border: 1px solid rgba(var(--border-subtle-rgb), 0.4);
     border-radius: 2rem;
     padding: 2rem;
     display: flex;
@@ -173,13 +173,14 @@
     overflow: hidden;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--card-shadow);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
   }
 
   &__card-bg {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at top right, rgba($primary, 0.08), transparent 70%);
+    background: radial-gradient(circle at top right, rgba(var(--primary-rgb), 0.08), transparent 70%);
     pointer-events: none;
   }
 
@@ -196,8 +197,8 @@
   &__floating-pill {
     position: absolute;
     bottom: 1.25rem;
-    background: rgba($bg-main, 0.85);
-    border: 1px solid rgba($border-subtle, 0.4);
+    background: rgba(var(--bg-main-rgb), 0.85);
+    border: 1px solid rgba(var(--border-subtle-rgb), 0.4);
     backdrop-filter: blur(10px);
     padding: 0.5rem 1rem;
     border-radius: 9999px;
@@ -207,7 +208,8 @@
     font-size: 12px;
     color: $text-muted;
     z-index: 20;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--card-shadow);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
   }
 
   &__pulsing-dot {
@@ -230,22 +232,22 @@
 }
 
 .hero-card {
-  background-color: rgba($bg-surface-hover, 0.8);
-  border: 1px solid rgba($border-subtle, 0.35);
+  background-color: rgba(var(--bg-surface-hover-rgb), 0.8);
+  border: 1px solid rgba(var(--border-subtle-rgb), 0.35);
   border-radius: 1.25rem;
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   backdrop-filter: blur(8px);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease;
   cursor: default;
 
   &__icon-wrap {
     width: 3rem;
     height: 3rem;
     border-radius: 0.75rem;
-    background-color: rgba($primary, 0.12);
+    background-color: rgba(var(--primary-rgb), 0.12);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -275,8 +277,8 @@
 
     &:hover {
       transform: translateY(-8px) scale(1.02);
-      border-color: rgba($primary, 0.4);
-      background-color: rgba($bg-surface-hover, 1);
+      border-color: rgba(var(--primary-rgb), 0.4);
+      background-color: rgba(var(--bg-surface-hover-rgb), 1);
     }
   }
 
@@ -286,8 +288,8 @@
 
     &:hover {
       transform: translateY(1rem) scale(1.02);
-      border-color: rgba($primary, 0.4);
-      background-color: rgba($bg-surface-hover, 1);
+      border-color: rgba(var(--primary-rgb), 0.4);
+      background-color: rgba(var(--bg-surface-hover-rgb), 1);
     }
   }
 }

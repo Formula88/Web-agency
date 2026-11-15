@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useRef } from "react";
 import { NavLink } from "react-router";
 import { FaUser } from "react-icons/fa6";
+import { HiOutlineSun, HiOutlineMoon } from "react-icons/hi2";
 import Button from "../common/Button";
 import BurgerButton from "../common/BurgerButton";
 import { useNavigation } from "../../context/NavigationContext";
+import { useTheme } from "../../context/ThemeContext";
 import "./Header.scss";
 
 const Header = () => {
@@ -11,6 +13,7 @@ const Header = () => {
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
   const { navLinks } = useNavigation();
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -63,6 +66,20 @@ const Header = () => {
             شروع همکاری
           </Button>
 
+          <button
+            type="button"
+            className="site-header__theme-btn"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "تغییر به تم روشن" : "تغییر به تم تاریک"}
+            title={theme === "dark" ? "حالت روشن" : "حالت تاریک"}
+          >
+            {theme === "dark" ? (
+              <HiOutlineSun className="site-header__theme-icon" />
+            ) : (
+              <HiOutlineMoon className="site-header__theme-icon" />
+            )}
+          </button>
+
           <Button
             variant="icon"
             aria-label="پروفایل کاربری"
@@ -110,6 +127,24 @@ const Header = () => {
               >
                 شروع همکاری
               </Button>
+
+              <button
+                type="button"
+                className="site-header__mobile-theme-btn"
+                onClick={toggleTheme}
+              >
+                {theme === "dark" ? (
+                  <>
+                    <HiOutlineSun className="site-header__mobile-theme-icon" />
+                    <span>تغییر به تم روشن</span>
+                  </>
+                ) : (
+                  <>
+                    <HiOutlineMoon className="site-header__mobile-theme-icon" />
+                    <span>تغییر به تم تاریک</span>
+                  </>
+                )}
+              </button>
             </div>
           </nav>
         </div>

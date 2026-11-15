@@ -2,11 +2,12 @@
 
 .stats-section {
   position: relative;
-  background-color: rgba($bg-dark, 0.6);
-  border-top: 1px solid rgba($border-subtle, 0.2);
-  border-bottom: 1px solid rgba($border-subtle, 0.2);
+  background-color: rgba(var(--bg-dark-rgb), 0.6);
+  border-top: 1px solid rgba(var(--border-subtle-rgb), 0.2);
+  border-bottom: 1px solid rgba(var(--border-subtle-rgb), 0.2);
   padding: 4.5rem 0;
   overflow: hidden;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 
   &::before {
     content: "";

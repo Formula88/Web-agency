@@ -3,14 +3,14 @@
 .stat-card {
   position: relative;
   border-radius: 1.25rem;
-  background-color: rgba($bg-surface, 0.45);
-  border: 1px solid rgba($border-subtle, 0.25);
+  background-color: rgba(var(--bg-surface-rgb), 0.5);
+  border: 1px solid rgba(var(--border-subtle-rgb), 0.25);
   padding: 2rem 1.5rem;
   text-align: center;
   overflow: hidden;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease;
   opacity: 0;
   transform: translateY(20px);
 
@@ -21,9 +21,9 @@
 
   &:hover {
     transform: translateY(-6px);
-    border-color: rgba($primary, 0.35);
-    background-color: rgba($bg-surface-hover, 0.7);
-    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    border-color: rgba(var(--primary-rgb), 0.35);
+    background-color: rgba(var(--bg-surface-hover-rgb), 0.8);
+    box-shadow: var(--card-shadow);
 
     .stat-card__glow {
       opacity: 0.25;
@@ -32,7 +32,7 @@
 
     .stat-card__icon {
       transform: scale(1.1) rotate(-5deg);
-      background-color: rgba($primary, 0.18);
+      background-color: rgba(var(--primary-rgb), 0.18);
     }
   }
 
@@ -48,7 +48,7 @@
     width: 3rem;
     height: 3rem;
     border-radius: 0.75rem;
-    background-color: rgba($primary, 0.1);
+    background-color: rgba(var(--primary-rgb), 0.1);
     color: $primary;
     display: flex;
     align-items: center;
@@ -69,7 +69,7 @@
     letter-spacing: -0.02em;
     color: $text-main;
     margin-bottom: 0.75rem;
-    direction: ltr; // برای قرارگیری صحیح + یا ٪ کنار اعداد فارسی
+    direction: ltr; 
 
     @media (min-width: 640px) {
       font-size: 3rem;
@@ -107,7 +107,7 @@
     width: 140%;
     height: 140%;
     transform: translateX(-50%);
-    background: radial-gradient(circle, rgba($primary, 0.15) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(var(--primary-rgb), 0.15) 0%, transparent 70%);
     opacity: 0;
     pointer-events: none;
     transition: all 0.5s ease;
