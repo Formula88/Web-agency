@@ -1,4 +1,4 @@
-@use '../../style/style.scss' as *;
+@use "../../style/style.scss" as *;
 
 .app-btn {
   display: inline-flex;
@@ -88,4 +88,9 @@
     }
   }
 
+  &__text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
 }
