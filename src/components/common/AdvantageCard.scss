@@ -1,0 +1,92 @@
+@use "../../style/style.scss" as *;
+
+.advantage-card {
+  position: relative;
+  background-color: rgba(var(--bg-surface-rgb), 0.6);
+  border: 1px solid rgba(var(--border-subtle-rgb), 0.25);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 14rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    all 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(var(--primary-rgb), 0.4),
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(var(--primary-rgb), 0.4);
+    background-color: rgba(var(--bg-surface-hover-rgb), 0.8);
+    box-shadow: var(--card-shadow);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  &--offset {
+    @media (min-width: 768px) {
+      transform: translateY(2rem);
+
+      &:hover {
+        transform: translateY(calc(2rem - 4px));
+      }
+    }
+  }
+
+  &__number {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: $primary;
+    line-height: 1;
+    margin-bottom: 2rem;
+    display: inline-block;
+    transition: all 0.3s ease;
+    font-variant-numeric: tabular-nums;
+    @media (max-width: 768px) {
+      margin-bottom: 1rem;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: $text-main;
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+  }
+
+  &__desc {
+    font-size: 0.9375rem;
+    color: $text-muted;
+    line-height: 1.7;
+    margin: 0;
+  }
+}
