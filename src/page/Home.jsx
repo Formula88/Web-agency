@@ -5,6 +5,7 @@ import Services from "../components/layout/Services";
 import WhyUs from "../components/layout/WhyUs";
 import Portfolio from "../components/layout/Portfolio";
 import Process from "../components/layout/Process";
+import Testimonials from "../components/layout/Testimonials";
 
 function Home() {
   return (
@@ -15,6 +16,7 @@ function Home() {
       <WhyUs />
       <Portfolio />
       <Process />
+      <Testimonials />
     </>
   );
 }
