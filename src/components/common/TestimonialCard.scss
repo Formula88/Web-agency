@@ -1,0 +1,106 @@
+@use "../../style/style.scss" as *;
+
+.testimonial-card {
+  position: relative;
+  background-color: rgba(var(--bg-surface-rgb), 0.6);
+  border: 1px solid rgba(var(--border-subtle-rgb), 0.25);
+  border-radius: 1.25rem;
+  padding: 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(var(--primary-rgb), 0.4), transparent);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(var(--primary-rgb), 0.4);
+    background-color: rgba(var(--bg-surface-hover-rgb), 0.8);
+    box-shadow: var(--card-shadow);
+
+    &::before {
+      opacity: 1;
+    }
+
+    .testimonial-card__avatar {
+      background-color: $primary;
+      color: $primary-text;
+      border-color: $primary;
+    }
+  }
+
+  &__quote-wrap {
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  &__quote-icon {
+    font-size: 1.5rem;
+    color: rgba(var(--primary-rgb), 0.35);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  &__quote {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: $text-main;
+    font-weight: 400;
+    margin: 0;
+  }
+
+  &__author-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(var(--border-subtle-rgb), 0.2);
+  }
+
+  &__avatar {
+    width: 3rem;
+    height: 3rem;
+    min-width: 3rem;
+    border-radius: 9999px;
+    background-color: rgba(var(--bg-surface-hover-rgb), 0.9);
+    border: 1px solid rgba(var(--border-subtle-rgb), 0.3);
+    color: $primary;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: $text-main;
+    margin-bottom: 0.25rem;
+  }
+
+  &__role {
+    font-size: 0.85rem;
+    color: $text-muted;
+  }
+}
